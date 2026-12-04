@@ -27,16 +27,28 @@ The demo video shows page structure, and interactions.
 
 ## 📝 Project Description
 
-This project involved building a **custom WordPress theme from scratch** for a multi-page website with a blog.
+A multi-page WordPress website with a blog for a US and Canada car shipper. I built a **custom WordPress theme from scratch** based on a Figma design.
 
-I developed the full HTML/CSS/JavaScript front-end and integrated it into WordPress as a custom theme.
-Dynamic content was implemented using **Advanced Custom Fields**.
+**Front-end and theme**
+- I wrote the HTML/CSS (SCSS)/JavaScript front-end and integrated it into WordPress as a custom theme.
+- The site was inherited from a page-builder setup (WPBakery). I built my own theme instead of working inside the builder and took care not to break the existing inner pages.
 
-For form management, I used **Gravity Forms**.
-SEO optimization was handled with **Yoast SEO**.
-Accessibility improvements were implemented using **Accessibility by UserWay**.
+**Content management**
+- Dynamic content is managed with **Advanced Custom Fields**.
+- I created **custom Gutenberg elements** and a **custom page template**, so editors manage page content in the Gutenberg editor while the design structure stays intact.
+- Forms run on **Gravity Forms**, including a form in the homepage hero.
 
-Additionally, I created **custom Gutenberg elements** and a **custom page template** where content is managed via the Gutenberg editor. This allows flexible content editing while preserving the design structure.
+**SEO and accessibility**
+- SEO is handled with **Yoast SEO**.
+- Accessibility improvements use **Accessibility by UserWay**.
+
+**SEO recovery after a redesign**
+
+Months after the redesign, the new service pages were still not indexed by Google. I checked robots.txt, the sitemap, meta robots and canonical tags and found a mismatch: the sitemap listed **21 pages while the site had 31**.
+
+- Root cause: when the service URLs moved under `/services/`, the old canonical URLs stayed in the database. Yoast read them and dropped those pages from the sitemap.
+- Fix: I removed the stale canonicals, set the correct ones and added 301 redirects. All **31 pages** returned to the sitemap.
+- I also found that the same video and call-to-action blocks repeated on every page, which slowed indexing of the new pages.
 
 The website was also fully populated with content and tested across devices for responsiveness.
 
@@ -44,13 +56,20 @@ The website was also fully populated with content and tested across devices for 
 
 ## 🛠️ Technologies Used
 
+**Platform and theme**
 * WordPress
-* Custom Theme Development
-* Gutenberg Editor (custom elements)
+* Custom Theme Development (built from a Figma design)
+* Gutenberg Editor (custom elements and page template)
+
+**Content and forms**
 * Advanced Custom Fields
 * Gravity Forms
-* Yoast SEO
+
+**SEO and accessibility**
+* Yoast SEO (sitemap, canonical URLs, 301 redirects)
 * Accessibility by UserWay
+
+**Front-end and back-end**
 * HTML5
 * CSS3 / SCSS
 * JavaScript
@@ -60,15 +79,21 @@ The website was also fully populated with content and tested across devices for 
 
 ## ⭐ Key Features
 
-* Custom WordPress theme built from scratch
-* Multi-page structure with blog
-* Custom Gutenberg blocks and page template
+**Theme and editing**
+* Custom WordPress theme built from scratch from Figma
+* Multi-page structure with a blog
+* Custom Gutenberg elements and a custom page template, so content stays editable without breaking the design
 * Advanced Custom Fields for dynamic content
-* Gravity Forms integration
-* SEO optimization with Yoast
-* Accessibility improvements
-* Fully responsive layout
-* Content population and testing
+
+**Forms, SEO and accessibility**
+* Gravity Forms integration, including a hero form on the homepage
+* Yoast SEO setup
+* SEO recovery: stale canonical URLs removed, correct canonicals and 301 redirects set, sitemap restored from 21 to all 31 pages
+* Accessibility improvements with UserWay
+
+**Delivery**
+* Fully responsive layout, tested across devices
+* Full content population
 
 ---
 
